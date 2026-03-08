@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # marhaba_flutter
 
 A new Flutter project.
@@ -15,3 +16,6 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# MARHABA-APP-
+>>>>>>> 73f481a0c2efe1ec469deea5577f06d167ad8cdb
