@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'login_screen.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -8,15 +9,12 @@ class GetStartedScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // Background Image - Adjusted alignment to move it down
+          // Background Image
           SizedBox.expand(
             child: Image.asset(
               "assets/images/GetStarted.jpg",
               fit: BoxFit.cover,
-              alignment: const Alignment(
-                0,
-                0.4,
-              ), // Moves the focus of the image down
+              alignment: const Alignment(0, 0.4),
             ),
           ),
           // Gradient Overlay
@@ -38,10 +36,7 @@ class GetStartedScreen extends StatelessWidget {
               children: [
                 // Language Dropdown
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   child: Align(
                     alignment: Alignment.topRight,
                     child: Row(
@@ -50,6 +45,7 @@ class GetStartedScreen extends StatelessWidget {
                         Text(
                           "English",
                           style: TextStyle(
+                            fontFamily: 'Poppins',
                             color: Colors.white,
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -61,13 +57,13 @@ class GetStartedScreen extends StatelessWidget {
                   ),
                 ),
                 const Spacer(flex: 2),
-                // "Marhaba" Text with Poppins Font
+                // "Marhaba" Text
                 const Text(
                   "Marhaba",
                   style: TextStyle(
-                    fontFamily: 'Poppins-SemiBold',
+                    fontFamily: 'Poppins',
                     color: Colors.white,
-                    fontSize: 60,
+                    fontSize: 80,
                     fontWeight: FontWeight.bold,
                     letterSpacing: -2,
                   ),
@@ -92,7 +88,7 @@ class GetStartedScreen extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Poppins',
-                          color: Color(0xFF006D77), // Deep Teal
+                          color: Color(0xFF006D77),
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
                           height: 1.2,
@@ -105,12 +101,28 @@ class GetStartedScreen extends StatelessWidget {
                         height: 56,
                         child: ElevatedButton(
                           onPressed: () {
-                            // Add navigation to login/register here
+                            Navigator.of(context).push(
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation, secondaryAnimation) => const LoginScreen(),
+                                transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                                  const begin = Offset(1.0, 0.0);
+                                  const end = Offset.zero;
+                                  const curve = Curves.easeOut;
+
+                                  var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+                                  var offsetAnimation = animation.drive(tween);
+
+                                  return SlideTransition(
+                                    position: offsetAnimation,
+                                    child: child,
+                                  );
+                                },
+                                transitionDuration: const Duration(milliseconds: 300),
+                              ),
+                            );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(
-                              0xFFC4A454,
-                            ), // Gold color
+                            backgroundColor: const Color(0xFFC4A454),
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(28),
