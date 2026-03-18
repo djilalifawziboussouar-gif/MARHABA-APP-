@@ -95,7 +95,7 @@ class GetStartedScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 32),
-                      // "Your Journey Starts Here" Button
+                      // "Your Journey Starts Here" Button (Navigates to Login)
                       SizedBox(
                         width: double.infinity,
                         height: 56,
