@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
+import '../navigation/main_navigation.dart';
 
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key});
@@ -132,7 +133,13 @@ class RegisterScreen extends StatelessWidget {
                               height: 56,
                               child: ElevatedButton(
                                 onPressed: () {
-                                  // Handle registration
+                                  // Handle registration and navigate to MainNavigation
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => const MainNavigation(),
+                                    ),
+                                  );
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFFC4A454),

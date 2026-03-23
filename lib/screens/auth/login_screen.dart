@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'register_screen.dart';
+import '../navigation/main_navigation.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -124,7 +125,11 @@ class LoginScreen extends StatelessWidget {
                           width: double.infinity,
                           height: 56,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.of(context).pushReplacement(
+                                MaterialPageRoute(builder: (context) => const MainNavigation()),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFFC4A454),
                               shape: RoundedRectangleBorder(
@@ -176,7 +181,7 @@ class LoginScreen extends StatelessWidget {
                           PageRouteBuilder(
                             pageBuilder: (context, animation, secondaryAnimation) => const RegisterScreen(),
                             transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                              const begin = Offset(0.0, 1.0); // Starts from bottom
+                              const begin = Offset(0.0, 1.0);
                               const end = Offset.zero;
                               const curve = Curves.easeOut;
 
