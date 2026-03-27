@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'screens/auth/splash_screen.dart';
+import 'providers/favori_provider.dart';
 
 void main() {
-  runApp(const MarhabaApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => FavoriProvider()),
+      ],
+      child: const MarhabaApp(),
+    ),
+  );
 }
 
 class MarhabaApp extends StatelessWidget {
@@ -16,5 +25,3 @@ class MarhabaApp extends StatelessWidget {
     );
   }
 }
-
-//hello world

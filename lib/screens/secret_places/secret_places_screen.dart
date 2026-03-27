@@ -125,7 +125,7 @@ class SecretPlacesScreen extends StatelessWidget {
             // Blurred Image Background
             Positioned.fill(
               child: ImageFiltered(
-                imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                imageFilter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
                 child: Image.asset(
                   secret['image'],
                   fit: BoxFit.cover,

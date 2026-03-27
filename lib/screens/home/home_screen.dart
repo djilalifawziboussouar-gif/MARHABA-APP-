@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'region_screen.dart';
+import '../favorites/favorites_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -60,9 +61,17 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
-                Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 28),
-                Text(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 28),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                    );
+                  },
+                ),
+                const Text(
                   "Home",
                   style: TextStyle(
                     fontFamily: 'Poppins',
@@ -72,7 +81,10 @@ class HomeScreen extends StatelessWidget {
                     letterSpacing: 2,
                   ),
                 ),
-                Icon(Icons.notifications_none, color: Color(0xFF006D77), size: 28),
+                IconButton(
+                  icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77), size: 28),
+                  onPressed: () {},
+                ),
               ],
             ),
           ),
