@@ -46,7 +46,7 @@ class SplashScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Spacer(flex: 2),
-                    Container(
+                    SizedBox(
                       width: 300,
                       height: 300,
                       child: ClipOval(

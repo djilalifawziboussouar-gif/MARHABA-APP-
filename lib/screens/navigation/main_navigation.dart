@@ -14,16 +14,13 @@ class MainNavigation extends StatefulWidget {
 
 class _MainNavigationState extends State<MainNavigation> {
   int _selectedIndex = 0;
-
-  final List<Widget> _screens = [
-    const HomeScreen(),
-    const SecretPlacesScreen(),
-    const MapScreen(),
-    const RewardsScreen(),
-    const ProfileScreen(),
-  ];
+  final GlobalKey<NavigatorState> _homeNavigatorKey = GlobalKey<NavigatorState>();
 
   void _onItemTapped(int index) {
+    if (_selectedIndex == index && index == 0) {
+      // If tapping the home icon while already on home, pop to root of home
+      _homeNavigatorKey.currentState?.popUntil((route) => route.isFirst);
+    }
     setState(() {
       _selectedIndex = index;
     });
@@ -34,7 +31,20 @@ class _MainNavigationState extends State<MainNavigation> {
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
-        children: _screens,
+        children: [
+          Navigator(
+            key: _homeNavigatorKey,
+            onGenerateRoute: (routeSettings) {
+              return MaterialPageRoute(
+                builder: (context) => const HomeScreen(),
+              );
+            },
+          ),
+          const SecretPlacesScreen(),
+          const MapScreen(),
+          const RewardsScreen(),
+          const ProfileScreen(),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,

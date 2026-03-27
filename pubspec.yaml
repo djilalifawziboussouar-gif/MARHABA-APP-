@@ -26,6 +26,58 @@ flutter:
   assets:
     - assets/images/
     - assets/images/GetStarted.jpg
+    - assets/images/TIPAZA/ChenouaPlage/
+    - assets/images/TIPAZA/LePortDeTipaza/
+    - assets/images/TIPAZA/LesRuinesRomaines/
+    - assets/images/TIPAZA/MauretaniaMausoleum/
+    - assets/images/JIJEL/BeniHammadFort/
+    - assets/images/JIJEL/GrandPhareDeJijel/
+    - assets/images/JIJEL/RedBeach/
+    - assets/images/JIJEL/TazaNationalPark/
+    - assets/images/BEJAIA/BabElFouka/
+    - assets/images/BEJAIA/FortDeLaCasbah/
+    - assets/images/BEJAIA/CascadesKefrida/
+    - assets/images/BEJAIA/PicDesSinges/
+    - assets/images/constontine/ahmedBey/
+    - assets/images/constontine/sidiMsid/
+    - assets/images/constontine/emirAbdelkaderMosque/
+    - assets/images/constontine/monement/
+    - assets/images/annaba/corniche/
+    - assets/images/annaba/oldCity/
+    - assets/images/annaba/sraydiBeach/
+    - assets/images/annaba/hippo/
+    - assets/images/setif/djemila/
+    - assets/images/setif/amusementPark/
+    - assets/images/setif/babor/
+    - assets/images/setif/oudElBared/
+    - assets/images/batna/balconiesOfGhoufi/
+    - assets/images/batna/belezmaNationalPark/
+    - assets/images/batna/Medracen/
+    - assets/images/batna/thamugad/
+    - assets/images/oran/mosqueeBenBadis/
+    - assets/images/oran/placeDarme/
+    - assets/images/oran/theatreOran/
+    - assets/images/oran/santaCruz/
+    - assets/images/tlemcen/elMechouar/
+    - assets/images/tlemcen/elWritte/
+    - assets/images/tlemcen/mansourah/
+    - assets/images/tlemcen/grotterBeniAad/
+    - assets/images/mosta/capIvi/
+    - assets/images/mosta/mostaland/
+    - assets/images/mosta/sidiLakhdar/
+    - assets/images/mosta/phareCapIvi/
+    - assets/images/sidiBelabbas/lakeBenAli/
+    - assets/images/sidiBelabbas/mosqueeElSeddik/
+    - assets/images/sidiBelabbas/placePremierNvmbr/
+    - assets/images/sidiBelabbas/tessala/
+
+
+
+
+
+
+
+
 
   fonts:
     - family: Poppins
