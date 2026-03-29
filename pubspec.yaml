@@ -86,6 +86,22 @@ flutter:
     - assets/images/algiers/HammaGarden/
     - assets/images/algiers/MaqamEchahid/
     - assets/images/algiers/Sabellete/
+    - assets/images/ghardaia/beniIsguen/
+    - assets/images/ghardaia/marketSquare/
+    - assets/images/ghardaia/melikaKsar/
+    - assets/images/ghardaia/wahhatAlNakheel/
+    - assets/images/beshar/guerouchLake/
+    - assets/images/beshar/kasrOfTaghit/
+    - assets/images/beshar/taghit/
+    - assets/images/beshar/kendasaZaouia/
+    - assets/images/tamnrasset/assekrem/
+    - assets/images/tamnrasset/hoggar/
+    - assets/images/tamnrasset/RockArtOfTassili/
+    - assets/images/tamnrasset/thaggarte/
+    - assets/images/timimmoun/ighzer/
+    - assets/images/timimmoun/kasrAghlad/
+    - assets/images/timimmoun/ksarDraa/
+    - assets/images/timimmoun/theRedJewel/
 
   fonts:
     - family: Poppins

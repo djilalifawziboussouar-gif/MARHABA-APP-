@@ -157,16 +157,16 @@ class RegionScreen extends StatelessWidget {
         ];
       case 'south':
         return [
-          Wilaya(id: '5', name: 'GHARDAIA', regionId: 'south', imagePath: 'assets/images/tamanrasset.jpg', arabicName: 'تمنراست'),
-          Wilaya(id: '6', name: 'TAMANRASSET', regionId: 'south', imagePath: 'assets/images/ghardaia.jpg', arabicName: 'غرداية'),
-          Wilaya(id: '7', name: 'TIMIMOUN', regionId: 'south', imagePath: 'assets/images/adrar.jpg', arabicName: 'أدرار'),
-          Wilaya(id: '8', name: 'BASHAR', regionId: 'south', imagePath: 'assets/images/illizi.jpg', arabicName: 'إليزي'),
+          Wilaya(id: '5', name: 'GHARDAIA', regionId: 'south', imagePath: 'assets/images/ghardaia/wahhatAlNakheel/waha1.jpg', arabicName: 'تمنراست'),
+          Wilaya(id: '6', name: 'TAMANRASSET', regionId: 'south', imagePath: 'assets/images/tamnrasset/hoggar/hog1.jpg', arabicName: 'غرداية'),
+          Wilaya(id: '7', name: 'TIMIMOUN', regionId: 'south', imagePath: 'assets/images/timimmoun/kasrAghlad/kasr1.jpg', arabicName: 'أدرار'),
+          Wilaya(id: '8', name: 'BASHAR', regionId: 'south', imagePath: 'assets/images/beshar/taghit/bechar15.jpg', arabicName: 'إليزي'),
         ];
       case 'east':
         return [
-          Wilaya(id: '9', name: 'CONSTANTINE', regionId: 'east', imagePath: 'assets/images/constontine/emirAbdelkaderMosque/amir1.jpg', arabicName: 'قسنطينة'),
-          Wilaya(id: '10', name: 'ANNABA', regionId: 'east', imagePath: 'assets/images/annaba/oldCity/old1.jpg', arabicName: 'عنابة'),
-          Wilaya(id: '11', name: 'SETIF', regionId: 'east', imagePath: 'assets/images/setif/babor/babor1.jpg', arabicName: 'باتنة'),
+          Wilaya(id: '9', name: 'CONSTANTINE', regionId: 'east', imagePath: 'assets/images/constontine/sidiMsid/msid1.jpg', arabicName: 'قسنطينة'),
+          Wilaya(id: '10', name: 'ANNABA', regionId: 'east', imagePath: 'assets/images/annaba/corniche/cornich2.jpg', arabicName: 'عنابة'),
+          Wilaya(id: '11', name: 'SETIF', regionId: 'east', imagePath: 'assets/images/setif/amusementPark/amusement5.jpg', arabicName: 'باتنة'),
           Wilaya(id: '12', name: 'BATNA', regionId: 'east', imagePath: 'assets/images/batna/Medracen/medracen1.jpg', arabicName: 'سطيف'),
         ];
       case 'west':
