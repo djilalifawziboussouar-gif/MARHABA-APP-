@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/site_touristique.dart';
 import '../../widgets/favorite_button.dart';
+import '../favorites/favorites_screen.dart';
 import 'site_detail_screen.dart';
 
 class WilayaScreen extends StatelessWidget {
@@ -70,7 +71,12 @@ class WilayaScreen extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                    );
+                  },
                 ),
                 Text(
                   wilayaName.toUpperCase().split('').join(' '),
@@ -1476,7 +1482,7 @@ class WilayaScreen extends StatelessWidget {
           rating: 4.7,
           reviewsCount: 1800,
           points: 40,
-          wilaya: 'Tlemcen',
+          wilaya: 'TLEMCEN',
           region: 'West Algeria.',
           price: 'Free (0 DZD).',
           longitude: '1.33859 (approximate).',

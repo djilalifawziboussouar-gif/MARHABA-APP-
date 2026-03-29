@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/site_touristique.dart';
+import '../favorites/favorites_screen.dart';
 
 class SiteDetailScreen extends StatefulWidget {
   final SiteTouristique site;
@@ -82,7 +83,15 @@ class _SiteDetailScreenState extends State<SiteDetailScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
+                IconButton(
+                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                    );
+                  },
+                ),
                 Expanded(
                   child: Text(
                     widget.site.name,

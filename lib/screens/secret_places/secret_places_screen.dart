@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:ui';
+import '../favorites/favorites_screen.dart';
 
 class SecretPlacesScreen extends StatelessWidget {
   const SecretPlacesScreen({super.key});
@@ -70,10 +71,18 @@ class SecretPlacesScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 28),
-                Text(
+                IconButton(
+                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 28),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                    );
+                  },
+                ),
+                const Text(
                   "S E C R E T S",
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 20,
                     fontWeight: FontWeight.bold,

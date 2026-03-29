@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
+import '../favorites/favorites_screen.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -25,7 +26,6 @@ class _MapScreenState extends State<MapScreen> {
     bool serviceEnabled;
     LocationPermission permission;
 
-    // Check if location services are enabled.
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       setState(() => _isLoading = false);
@@ -46,14 +46,12 @@ class _MapScreenState extends State<MapScreen> {
       return;
     }
 
-    // Get current position
     Position position = await Geolocator.getCurrentPosition();
     setState(() {
       _currentLocation = LatLng(position.latitude, position.longitude);
       _isLoading = false;
     });
 
-    // Center map on user location initially
     _mapController.move(_currentLocation!, 13.0);
   }
 
@@ -122,7 +120,15 @@ class _MapScreenState extends State<MapScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 28),
+                IconButton(
+                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 28),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                    );
+                  },
+                ),
                 const Text(
                   "M A P",
                   style: TextStyle(
@@ -133,7 +139,10 @@ class _MapScreenState extends State<MapScreen> {
                     letterSpacing: 2,
                   ),
                 ),
-                const Icon(Icons.notifications_none, color: Color(0xFF006D77), size: 28),
+                IconButton(
+                  icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77), size: 28),
+                  onPressed: () {},
+                ),
               ],
             ),
           ),
@@ -141,11 +150,10 @@ class _MapScreenState extends State<MapScreen> {
           Expanded(
             child: Stack(
               children: [
-                // OpenStreetMap
                 FlutterMap(
                   mapController: _mapController,
                   options: const MapOptions(
-                    initialCenter: LatLng(36.7538, 3.0588), // Centered on Algiers
+                    initialCenter: LatLng(36.7538, 3.0588),
                     initialZoom: 13.0,
                   ),
                   children: [
@@ -155,7 +163,6 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                     MarkerLayer(
                       markers: [
-                        // Static markers
                         Marker(
                           point: const LatLng(36.7538, 3.0588),
                           width: 40,
@@ -163,12 +170,11 @@ class _MapScreenState extends State<MapScreen> {
                           child: const Icon(Icons.location_on, color: Colors.red, size: 40),
                         ),
                         Marker(
-                          point: const LatLng(36.7441, 3.0556), // Maqam Echahid
+                          point: const LatLng(36.7441, 3.0556),
                           width: 40,
                           height: 40,
                           child: const Icon(Icons.location_on, color: Colors.red, size: 40),
                         ),
-                        // USER CURRENT LOCATION MARKER (Blue Dot)
                         if (_currentLocation != null)
                           Marker(
                             point: _currentLocation!,
@@ -196,8 +202,6 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ],
                 ),
-                
-                // Search and Filters (Overlaid on Map)
                 Positioned(
                   top: 20,
                   left: 20,
@@ -245,7 +249,7 @@ class _MapScreenState extends State<MapScreen> {
                         height: 50,
                         width: 50,
                         decoration: const BoxDecoration(
-                          color: Color(0xFF007BFF), // Blue
+                          color: Color(0xFF007BFF),
                           shape: BoxShape.circle,
                           boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 4)],
                         ),
@@ -254,8 +258,6 @@ class _MapScreenState extends State<MapScreen> {
                     ],
                   ),
                 ),
-
-                // My Location Button
                 Positioned(
                   bottom: 20,
                   right: 20,
@@ -266,7 +268,6 @@ class _MapScreenState extends State<MapScreen> {
                     child: const Icon(Icons.my_location, color: Colors.blue),
                   ),
                 ),
-
                 if (_isLoading)
                   const Center(child: CircularProgressIndicator()),
               ],
