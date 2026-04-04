@@ -13,6 +13,12 @@ dependencies:
     sdk: flutter
   intl: ^0.20.2
   cupertino_icons: ^1.0.8
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.1
+  geolocator: ^11.0.0
+  provider: ^6.1.2
+  shared_preferences: ^2.2.2
+  image_picker: ^1.0.7
 
 dev_dependencies:
   flutter_test:
@@ -26,6 +32,77 @@ flutter:
   assets:
     - assets/images/
     - assets/images/GetStarted.jpg
+    - assets/images/TIPAZA/ChenouaPlage/
+    - assets/images/TIPAZA/LePortDeTipaza/
+    - assets/images/TIPAZA/LesRuinesRomaines/
+    - assets/images/TIPAZA/MauretaniaMausoleum/
+    - assets/images/JIJEL/BeniHammadFort/
+    - assets/images/JIJEL/GrandPhareDeJijel/
+    - assets/images/JIJEL/RedBeach/
+    - assets/images/JIJEL/TazaNationalPark/
+    - assets/images/BEJAIA/BabElFouka/
+    - assets/images/BEJAIA/FortDeLaCasbah/
+    - assets/images/BEJAIA/CascadesKefrida/
+    - assets/images/BEJAIA/PicDesSinges/
+    - assets/images/constontine/ahmedBey/
+    - assets/images/constontine/sidiMsid/
+    - assets/images/constontine/emirAbdelkaderMosque/
+    - assets/images/constontine/monement/
+    - assets/images/annaba/corniche/
+    - assets/images/annaba/oldCity/
+    - assets/images/annaba/sraydiBeach/
+    - assets/images/annaba/hippo/
+    - assets/images/setif/djemila/
+    - assets/images/setif/amusementPark/
+    - assets/images/setif/babor/
+    - assets/images/setif/oudElBared/
+    - assets/images/batna/balconiesOfGhoufi/
+    - assets/images/batna/belezmaNationalPark/
+    - assets/images/batna/Medracen/
+    - assets/images/batna/thamugad/
+    - assets/images/oran/mosqueeBenBadis/
+    - assets/images/oran/placeDarme/
+    - assets/images/oran/theatreOran/
+    - assets/images/oran/santaCruz/
+    - assets/images/tlemcen/elMechouar/
+    - assets/images/tlemcen/elWritte/
+    - assets/images/tlemcen/mansourah/
+    - assets/images/tlemcen/grotterBeniAad/
+    - assets/images/mosta/capIvi/
+    - assets/images/mosta/mostaland/
+    - assets/images/mosta/sidiLakhdar/
+    - assets/images/mosta/phareCapIvi/
+    - assets/images/sidiBelabbas/lakeBenAli/
+    - assets/images/sidiBelabbas/mosqueeElSeddik/
+    - assets/images/sidiBelabbas/placePremierNvmbr/
+    - assets/images/sidiBelabbas/tessala/
+    - assets/images/SecretPlace/AzrouIflane/
+    - assets/images/SecretPlace/CascadeDeLaalam/
+    - assets/images/SecretPlace/HammamGuergour/
+    - assets/images/SecretPlace/LacTagut/
+    - assets/images/SecretPlace/OuadTazawen/
+    - assets/images/SecretPlace/OuedRmila/
+    - assets/images/SecretPlace/PlageElBridj/
+    - assets/images/algiers/Casbah/
+    - assets/images/algiers/HammaGarden/
+    - assets/images/algiers/MaqamEchahid/
+    - assets/images/algiers/Sabellete/
+    - assets/images/ghardaia/beniIsguen/
+    - assets/images/ghardaia/marketSquare/
+    - assets/images/ghardaia/melikaKsar/
+    - assets/images/ghardaia/wahhatAlNakheel/
+    - assets/images/beshar/guerouchLake/
+    - assets/images/beshar/kasrOfTaghit/
+    - assets/images/beshar/taghit/
+    - assets/images/beshar/kendasaZaouia/
+    - assets/images/tamnrasset/assekrem/
+    - assets/images/tamnrasset/hoggar/
+    - assets/images/tamnrasset/RockArtOfTassili/
+    - assets/images/tamnrasset/thaggarte/
+    - assets/images/timimmoun/ighzer/
+    - assets/images/timimmoun/kasrAghlad/
+    - assets/images/timimmoun/ksarDraa/
+    - assets/images/timimmoun/theRedJewel/
 
   fonts:
     - family: Poppins

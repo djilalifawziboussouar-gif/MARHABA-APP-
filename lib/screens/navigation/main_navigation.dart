@@ -14,19 +14,36 @@ class MainNavigation extends StatefulWidget {
 
 class _MainNavigationState extends State<MainNavigation> {
   int _selectedIndex = 0;
-
-  final List<Widget> _screens = [
-    const HomeScreen(),
-    const SecretPlacesScreen(),
-    const MapScreen(),
-    const RewardsScreen(),
-    const ProfileScreen(),
+  
+  // Separate keys for each tab's Navigator to maintain state and allow nested navigation
+  final List<GlobalKey<NavigatorState>> _navigatorKeys = [
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
+    GlobalKey<NavigatorState>(),
   ];
 
   void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
+    if (_selectedIndex == index) {
+      // If tapping the same tab, pop to its root
+      _navigatorKeys[index].currentState?.popUntil((route) => route.isFirst);
+    } else {
+      setState(() {
+        _selectedIndex = index;
+      });
+    }
+  }
+
+  Widget _buildTabNavigator(int index, Widget rootScreen) {
+    return Navigator(
+      key: _navigatorKeys[index],
+      onGenerateRoute: (routeSettings) {
+        return MaterialPageRoute(
+          builder: (context) => rootScreen,
+        );
+      },
+    );
   }
 
   @override
@@ -34,7 +51,13 @@ class _MainNavigationState extends State<MainNavigation> {
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
-        children: _screens,
+        children: [
+          _buildTabNavigator(0, const HomeScreen()),
+          _buildTabNavigator(1, const SecretPlacesScreen()),
+          _buildTabNavigator(2, const MapScreen()),
+          _buildTabNavigator(3, const RewardsScreen()),
+          _buildTabNavigator(4, const ProfileScreen()),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
