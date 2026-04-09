@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../providers/favori_provider.dart';
 import '../../models/site_touristique.dart';
 import '../../widgets/favorite_button.dart';
+import '../../widgets/app_header.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
@@ -14,48 +15,7 @@ class FavoritesScreen extends StatelessWidget {
       body: Column(
         children: [
           // Header
-          Container(
-            padding: const EdgeInsets.fromLTRB(20, 40, 20, 30),
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Color(0xFF7CB342), // Light Green
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
-              ),
-            ),
-            child: Column(
-              children: [
-                const SizedBox(height: 20),
-                // Algerian Landmark Illustration Placeholder
-                Container(
-                  height: 120,
-                  width: 120,
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/images/favorites_illustration.png'),
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  child: Center(
-                    // Fallback if image not found
-                    child: Icon(Icons.location_city, size: 80, color: Colors.white.withOpacity(0.5)),
-                  ),
-                ),
-                const SizedBox(height: 15),
-                const Text(
-                  "Favorites",
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const AppHeader(),
 
           // Main Content
           Expanded(

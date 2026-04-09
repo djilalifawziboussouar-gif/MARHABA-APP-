@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'dart:ui';
+import '../../widgets/app_header.dart';
 import '../favorites/favorites_screen.dart';
 
 class SecretPlacesScreen extends StatelessWidget {
-  const SecretPlacesScreen({super.key});
+  final VoidCallback? onBack;
+  const SecretPlacesScreen({super.key, this.onBack});
 
   @override
   Widget build(BuildContext context) {
@@ -21,49 +23,8 @@ class SecretPlacesScreen extends StatelessWidget {
       body: Column(
         children: [
           // Header
-          Container(
-            padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
-            decoration: const BoxDecoration(
-              color: Color(0xFF7CB342), // Light Green
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "Hi, Paul",
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Row(
-                      children: const [
-                        Icon(Icons.stars, color: Colors.yellow, size: 20),
-                        SizedBox(width: 4),
-                        Text(
-                          "100 points",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 14,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Icon(Icons.list, color: Colors.white, size: 36),
-              ],
-            ),
+          AppHeader(
+            onBackPressed: onBack,
           ),
           // Sub-header
           Padding(
