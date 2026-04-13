@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import '../../widgets/app_header.dart';
+import '../auth/login_screen.dart';
 import 'region_screen.dart';
 import '../favorites/favorites_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final VoidCallback? onBack;
+
+  const HomeScreen({super.key, this.onBack});
 
   @override
   Widget build(BuildContext context) {
@@ -11,54 +15,19 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          // Header
-          Container(
-            padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
-            decoration: const BoxDecoration(
-              color: Color(0xFF7CB342), // Light Green
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "Hi, Paul",
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Row(
-                      children: const [
-                        Icon(Icons.stars, color: Colors.yellow, size: 20),
-                        SizedBox(width: 4),
-                        Text(
-                          "100 points",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 14,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Icon(Icons.list, color: Colors.white, size: 36),
-              ],
-            ),
+          // Top Green Header
+          AppHeader(
+            showBackButton: true,
+            onBackPressed: onBack ?? () {
+              // Use rootNavigator: true to replace the entire MainNavigation (including bottom nav) with LoginScreen
+              Navigator.of(context, rootNavigator: true).pushReplacement(
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+              );
+            },
           ),
           // Sub-header
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -96,7 +65,7 @@ class HomeScreen extends StatelessWidget {
                 crossAxisCount: 2,
                 crossAxisSpacing: 15,
                 mainAxisSpacing: 15,
-                childAspectRatio: 0.8,
+                childAspectRatio: 0.85,
                 children: [
                   _buildRegionCard(context, "North", "assets/images/north.jpg"),
                   _buildRegionCard(context, "South", "assets/images/South.jpg"),
@@ -124,7 +93,7 @@ class HomeScreen extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(15),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.1),
@@ -138,8 +107,8 @@ class HomeScreen extends StatelessWidget {
             Expanded(
               child: ClipRRect(
                 borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
+                  topLeft: Radius.circular(15),
+                  topRight: Radius.circular(15),
                 ),
                 child: Image.asset(
                   imagePath,
@@ -154,13 +123,22 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
+            Container(
+              width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 12),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(15),
+                  bottomRight: Radius.circular(15),
+                ),
+              ),
               child: Text(
                 name,
+                textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: 'Poppins',
-                  fontSize: 18,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF006D77),
                 ),

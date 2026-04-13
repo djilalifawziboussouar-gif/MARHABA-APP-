@@ -52,10 +52,10 @@ class _MainNavigationState extends State<MainNavigation> {
       body: IndexedStack(
         index: _selectedIndex,
         children: [
-          _buildTabNavigator(0, const HomeScreen()),
-          _buildTabNavigator(1, const SecretPlacesScreen()),
-          _buildTabNavigator(2, const MapScreen()),
-          _buildTabNavigator(3, const RewardsScreen()),
+          _buildTabNavigator(0, HomeScreen(onBack: null)), // Home back is handled inside HomeScreen to go to Login
+          _buildTabNavigator(1, SecretPlacesScreen(onBack: () => _onItemTapped(0))),
+          _buildTabNavigator(2, MapScreen(onBack: () => _onItemTapped(1))),
+          _buildTabNavigator(3, RewardsScreen(onBack: () => _onItemTapped(2))),
           _buildTabNavigator(4, const ProfileScreen()),
         ],
       ),

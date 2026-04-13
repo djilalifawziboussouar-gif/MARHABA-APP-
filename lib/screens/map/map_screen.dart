@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
+import '../../widgets/app_header.dart';
 import '../favorites/favorites_screen.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key});
+  final VoidCallback? onBack;
+  const MapScreen({super.key, this.onBack});
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -70,49 +72,8 @@ class _MapScreenState extends State<MapScreen> {
       body: Column(
         children: [
           // Header
-          Container(
-            padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
-            decoration: const BoxDecoration(
-              color: Color(0xFF7CB342), // Light Green
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "Hi, Paul",
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Row(
-                      children: const [
-                        Icon(Icons.stars, color: Colors.yellow, size: 20),
-                        SizedBox(width: 4),
-                        Text(
-                          "100 points",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 14,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Icon(Icons.list, color: Colors.white, size: 36),
-              ],
-            ),
+          AppHeader(
+            onBackPressed: widget.onBack,
           ),
           // Sub-header
           Padding(
@@ -216,7 +177,7 @@ class _MapScreenState extends State<MapScreen> {
                         ),
                         child: IconButton(
                           icon: const Icon(Icons.arrow_back, color: Colors.black),
-                          onPressed: () => Navigator.pop(context),
+                          onPressed: widget.onBack ?? () => Navigator.pop(context),
                         ),
                       ),
                       const SizedBox(width: 10),

@@ -2,9 +2,35 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'register_screen.dart';
 import '../navigation/main_navigation.dart';
+import '../admin/admin_dashboard.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
+  void _handleLogin() {
+    String email = _emailController.text.trim();
+    String password = _passwordController.text.trim();
+
+    if (email == "admin@marhaba.com" && password == "admin123") {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const AdminDashboard()),
+      );
+    } else {
+      // For any other login, go to the main user app (or show error if you prefer)
+      // For now, I'll keep the existing behavior for non-admin users
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const MainNavigation()),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,10 +103,11 @@ class LoginScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 32),
-                        // Full Name Field
+                        // Email Field
                         TextField(
+                          controller: _emailController,
                           decoration: InputDecoration(
-                            hintText: "Full Name",
+                            hintText: "Email",
                             hintStyle: const TextStyle(color: Colors.grey),
                             filled: true,
                             fillColor: Colors.white,
@@ -93,6 +120,7 @@ class LoginScreen extends StatelessWidget {
                         const SizedBox(height: 16),
                         // Password Field
                         TextField(
+                          controller: _passwordController,
                           obscureText: true,
                           decoration: InputDecoration(
                             hintText: "Password",
@@ -125,11 +153,7 @@ class LoginScreen extends StatelessWidget {
                           width: double.infinity,
                           height: 56,
                           child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(builder: (context) => const MainNavigation()),
-                              );
-                            },
+                            onPressed: _handleLogin,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFFC4A454),
                               shape: RoundedRectangleBorder(
@@ -222,5 +246,12 @@ class LoginScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 }
