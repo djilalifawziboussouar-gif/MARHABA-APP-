@@ -514,7 +514,7 @@ class WilayaScreen extends StatelessWidget {
         SiteTouristique(
           id: 's16',
           name: 'Casbah Fort',
-          wilayaId: '2',
+          wilayaId: '4',
           imagePath: 'assets/images/BEJAIA/FortDeLaCasbah/ca1.jpg',
           images: ['assets/images/BEJAIA/FortDeLaCasbah/ca1.jpg', 'assets/images/BEJAIA/FortDeLaCasbah/ca1.jpg', 'assets/images/BEJAIA/FortDeLaCasbah/ca1.jpg', 'assets/images/BEJAIA/FortDeLaCasbah/ca1.jpg'],
           rating: 4.7,

@@ -123,7 +123,7 @@ class RegionScreen extends StatelessWidget {
         return [
           Wilaya(id: '5', name: 'GHARDAIA', regionId: 'south', imagePath: 'assets/images/ghardaia/wahhatAlNakheel/waha1.jpg', arabicName: ' غرداية'),
           Wilaya(id: '6', name: 'TAMANRASSET', regionId: 'south', imagePath: 'assets/images/tamnrasset/hoggar/hog1.jpg', arabicName: 'تمنراست'),
-          Wilaya(id: '7', name: 'TIMIMOUN', regionId: 'south', imagePath: 'assets/images/timimmoun/kasrAghlad/kasr1.jpg', arabicName: 'أدرار'),
+          Wilaya(id: '7', name: 'TIMIMOUN', regionId: 'south', imagePath: 'assets/images/timimmoun/kasrAghlad/kasr1.jpg', arabicName: 'تيميمون'),
           Wilaya(id: '8', name: 'BASHAR', regionId: 'south', imagePath: 'assets/images/beshar/taghit/bechar15.jpg', arabicName: 'بشار'),
         ];
       case 'east':
