@@ -143,7 +143,7 @@ class _MapScreenState extends State<MapScreen> {
                             height: 30,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: Colors.blue.withOpacity(0.3),
+                                color: Colors.blue.withValues(alpha: 0.3),
                                 shape: BoxShape.circle,
                               ),
                               child: Center(
@@ -189,7 +189,7 @@ class _MapScreenState extends State<MapScreen> {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(25),
                             boxShadow: [
-                              BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 5)),
+                              BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10, offset: const Offset(0, 5)),
                             ],
                           ),
                           child: Row(

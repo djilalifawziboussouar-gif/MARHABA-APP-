@@ -1,13 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../widgets/app_header.dart';
 import '../auth/login_screen.dart';
 import 'region_screen.dart';
 import '../favorites/favorites_screen.dart';
+import '../../providers/region_provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   final VoidCallback? onBack;
 
   const HomeScreen({super.key, this.onBack});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<RegionProvider>().fetchRegions();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,8 +33,7 @@ class HomeScreen extends StatelessWidget {
           // Top Green Header
           AppHeader(
             showBackButton: true,
-            onBackPressed: onBack ?? () {
-              // Use rootNavigator: true to replace the entire MainNavigation (including bottom nav) with LoginScreen
+            onBackPressed: widget.onBack ?? () {
               Navigator.of(context, rootNavigator: true).pushReplacement(
                 MaterialPageRoute(builder: (context) => const LoginScreen()),
               );
@@ -59,20 +73,31 @@ class HomeScreen extends StatelessWidget {
           ),
           // Regions Grid
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: GridView.count(
-                crossAxisCount: 2,
-                crossAxisSpacing: 15,
-                mainAxisSpacing: 15,
-                childAspectRatio: 0.85,
-                children: [
-                  _buildRegionCard(context, "North", "assets/images/north.jpg"),
-                  _buildRegionCard(context, "South", "assets/images/South.jpg"),
-                  _buildRegionCard(context, "East", "assets/images/east.jpg"),
-                  _buildRegionCard(context, "West", "assets/images/west.jpg"),
-                ],
-              ),
+            child: Consumer<RegionProvider>(
+              builder: (context, regionProvider, child) {
+                if (regionProvider.isLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                final regions = regionProvider.regions;
+
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: GridView.builder(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 15,
+                      mainAxisSpacing: 15,
+                      childAspectRatio: 0.85,
+                    ),
+                    itemCount: regions.length,
+                    itemBuilder: (context, index) {
+                      final region = regions[index];
+                      return _buildRegionCard(context, region.name, region.imagePath);
+                    },
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -96,7 +121,7 @@ class HomeScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(15),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),
@@ -150,3 +175,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+

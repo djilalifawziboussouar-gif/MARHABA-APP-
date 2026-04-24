@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
 
 class AppHeader extends StatelessWidget {
   final bool showBackButton;
@@ -12,6 +14,10 @@ class AppHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Get current user from AuthProvider
+    final user = context.watch<AuthProvider>().user;
+    final String displayName = user?.displayName ?? "User";
+
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
       decoration: const BoxDecoration(
@@ -35,9 +41,9 @@ class AppHeader extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  "Hi, Paul",
-                  style: TextStyle(
+                Text(
+                  "Hi, $displayName",
+                  style: const TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
@@ -64,9 +70,9 @@ class AppHeader extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                const Text(
-                  "Hi, Paul",
-                  style: TextStyle(
+                Text(
+                  "Hi, $displayName",
+                  style: const TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 28,
                     fontWeight: FontWeight.bold,

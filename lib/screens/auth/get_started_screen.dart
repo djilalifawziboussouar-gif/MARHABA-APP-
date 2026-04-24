@@ -24,9 +24,9 @@ class GetStartedScreen extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.black.withOpacity(0.2),
+                  Colors.black.withValues(alpha: 0.2),
                   Colors.transparent,
-                  Colors.black.withOpacity(0.4),
+                  Colors.black.withValues(alpha: 0.4),
                 ],
               ),
             ),
@@ -175,3 +175,4 @@ class GetStartedScreen extends StatelessWidget {
     );
   }
 }
+

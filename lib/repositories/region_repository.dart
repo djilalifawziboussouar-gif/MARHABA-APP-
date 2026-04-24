@@ -15,7 +15,7 @@ class RegionRepository {
       Region(
         id: '2',
         name: 'South',
-        imagePath: 'assets/images/south.jpg',
+        imagePath: 'assets/images/South.jpg',
         description: 'Vast southern desert landscapes',
       ),
       Region(

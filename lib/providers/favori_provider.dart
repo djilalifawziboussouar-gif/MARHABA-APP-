@@ -8,6 +8,7 @@ class FavoriProvider with ChangeNotifier {
   bool _isInitialized = false;
 
   List<SiteTouristique> get favoriteSites => _favoriteSites;
+  bool get isInitialized => _isInitialized;
 
   FavoriProvider() {
     _loadFavorites();

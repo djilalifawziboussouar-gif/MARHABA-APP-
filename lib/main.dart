@@ -1,19 +1,18 @@
+// lib/main.dart
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'screens/auth/splash_screen.dart';
+import 'providers/auth_provider.dart';
 import 'providers/favori_provider.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'providers/region_provider.dart';
+import 'providers/site_provider.dart';
+import 'providers/wilaya_provider.dart';
+import 'screens/auth/auth_wrapper.dart';
 
-
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  runApp(
-    MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => FavoriProvider())],
-      child: const MarhabaApp(),
-    ),
-  );
+  runApp(const MarhabaApp());
 }
 
 class MarhabaApp extends StatelessWidget {
@@ -21,9 +20,19 @@ class MarhabaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: const SplashScreen(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => RegionProvider()),
+        ChangeNotifierProvider(create: (_) => WilayaProvider()),
+        ChangeNotifierProvider(create: (_) => SiteProvider()),
+        ChangeNotifierProvider(create: (_) => FavoriProvider()),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Marhaba',
+        home: const AuthWrapper(),
+      ),
     );
   }
 }
