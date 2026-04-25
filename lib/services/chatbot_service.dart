@@ -15,9 +15,9 @@ class ChatMessage {
 }
 
 class ChatbotService {
-  static const String _apiKey =
-      'sk-4c748a77afc643d3af13544ab5332644'; // TODO: Replace with actual key
-  static const String _apiUrl = 'https://api.deepseek.com/v1/chat/completions';
+  // OpenRouter API Key
+  static const String _apiKey = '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'; 
+  static const String _apiUrl = 'https://openrouter.ai/api/v1/chat/completions';
 
   final List<Map<String, String>> _messages = [];
 
@@ -27,7 +27,6 @@ class ChatbotService {
 
   Future<String> sendMessage(String userMessage, SiteTouristique site) async {
     if (_messages.isEmpty) {
-      // First message, set up system prompt
       String systemPrompt =
           'You are a friendly local Algerian guide helping tourists visit ${site.name}. '
           'Answer in the user\'s language (English/French/Arabic). '
@@ -46,9 +45,7 @@ class ChatbotService {
 
     _messages.add({'role': 'user', 'content': userMessage});
 
-    // Keep history tight (max 10 user/bot messages)
     if (_messages.length > 21) {
-      // 1 system + 10 pairs (20 messages) -> max 21
       _messages.removeRange(1, 3);
     }
 
@@ -58,9 +55,11 @@ class ChatbotService {
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $_apiKey',
+          'HTTP-Referer': 'https://marhaba-algeria.dz',
+          'X-Title': 'Marhaba Algeria App',
         },
         body: jsonEncode({
-          'model': 'deepseek-chat',
+          'model': 'deepseek/deepseek-chat', 
           'messages': _messages,
           'temperature': 0.7,
         }),
@@ -71,8 +70,10 @@ class ChatbotService {
         String botReply = data['choices'][0]['message']['content'];
         _messages.add({'role': 'assistant', 'content': botReply});
         return botReply;
+      } else if (response.statusCode == 402) {
+        return "Marhaba! My guide services are currently undergoing maintenance (Insufficient Balance on OpenRouter). Please check your account or try again later!";
       } else {
-        return "Sorry, I'm having trouble connecting right now. Can we try again later? (Error: ${response.statusCode})";
+        return "Sorry, I'm having trouble connecting right now (Error: ${response.statusCode}). Please check your internet or try again later.";
       }
     } catch (e) {
       return "Marhaba! As your guide, I seem to have lost my connection. Please check your internet and try asking me again.";
