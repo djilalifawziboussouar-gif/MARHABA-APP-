@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/admin/admin_provider.dart';
 import 'auth_wrapper.dart';
 import 'register_screen.dart';
 import '../admin/admin_dashboard.dart';
@@ -28,11 +29,23 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    // SECRET ADMIN LOGIN
-    if (email == "admin@marhaba.dz" && password == "marhaba2026") {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const AdminDashboard()),
-      );
+    if (email == "admin@marhaba.com") {
+      final adminProvider = Provider.of<AdminProvider>(context, listen: false);
+      final error = await adminProvider.loginAdmin(email, password);
+      
+      if (error != null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(error)),
+          );
+        }
+      } else {
+        if (mounted) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (context) => const AdminDashboard()),
+          );
+        }
+      }
       return;
     }
 

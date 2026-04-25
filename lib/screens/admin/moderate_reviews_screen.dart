@@ -1,93 +1,82 @@
-// lib/screens/admin/moderate_reviews_screen.dart
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../providers/admin/reviews_admin_provider.dart';
 
 class ModerateReviewsScreen extends StatelessWidget {
   const ModerateReviewsScreen({super.key});
-
-  Future<void> _updateReviewStatus(String reviewId, String status) async {
-    try {
-      await FirebaseFirestore.instance
-          .collection('reviews')
-          .doc(reviewId)
-          .update({'status': status});
-    } catch (e) {
-      debugPrint("Error updating review: $e");
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Modérer les Avis'),
+        title: const Text('Moderate Reviews', style: TextStyle(fontFamily: 'Poppins')),
         backgroundColor: const Color(0xFF006D77),
+        foregroundColor: Colors.white,
       ),
-      body: StreamBuilder<QuerySnapshot>(
-        stream: FirebaseFirestore.instance
-            .collection('reviews')
-            .where('status', isEqualTo: 'pending')
-            .snapshots(),
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(child: Text('Erreur: ${snapshot.error}'));
+      body: Consumer<ReviewsAdminProvider>(
+        builder: (context, provider, child) {
+          if (provider.reviews.isEmpty) {
+            return const Center(child: Text("No reviews found."));
           }
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          final docs = snapshot.data?.docs ?? [];
-          if (docs.isEmpty) {
-            return const Center(child: Text('Aucun avis en attente'));
-          }
-
           return ListView.builder(
-            itemCount: docs.length,
+            itemCount: provider.reviews.length,
             itemBuilder: (context, index) {
-              var doc = docs[index];
-              var review = doc.data() as Map<String, dynamic>;
-              String reviewId = doc.id;
-
+              final review = provider.reviews[index];
               return Card(
-                margin: const EdgeInsets.all(10),
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 child: Padding(
-                  padding: const EdgeInsets.all(15),
+                  padding: const EdgeInsets.all(12.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Utilisateur: ${review['userName'] ?? 'Anonyme'}',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(review.userName, style: const TextStyle(fontWeight: FontWeight.bold, fontFamily: 'Poppins')),
+                          Text(review.status.toUpperCase(), style: TextStyle(
+                            color: review.status == 'approved' ? Colors.green : (review.status == 'rejected' ? Colors.red : Colors.orange),
+                            fontWeight: FontWeight.bold,
+                          )),
+                        ],
                       ),
-                      Text('Note: ${review['rating'] ?? 0} / 5'),
-                      Text('Commentaire: ${review['comment'] ?? ''}'),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 8),
+                      Text(review.comment),
+                      const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           TextButton(
-                            onPressed: () => _updateReviewStatus(
-                              reviewId,
-                              'rejected',
-                            ),
-                            child: const Text(
-                              'Rejeter',
-                              style: TextStyle(color: Colors.red),
-                            ),
+                            onPressed: () => provider.updateReviewStatus(review.id, 'approved'),
+                            child: const Text('Approve', style: TextStyle(color: Colors.green)),
                           ),
-                          const SizedBox(width: 10),
-                          ElevatedButton(
-                            onPressed: () => _updateReviewStatus(
-                              reviewId,
-                              'approved',
-                            ),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF006D77),
-                            ),
-                            child: const Text('Approuver'),
+                          TextButton(
+                            onPressed: () => provider.updateReviewStatus(review.id, 'rejected'),
+                            child: const Text('Reject', style: TextStyle(color: Colors.orange)),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              showDialog(
+                                context: context,
+                                builder: (_) => AlertDialog(
+                                  title: const Text('Delete Review?'),
+                                  actions: [
+                                    TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                                    TextButton(
+                                      onPressed: () {
+                                        provider.deleteReview(review.id);
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text('Delete', style: TextStyle(color: Colors.red)),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                            child: const Text('Delete', style: TextStyle(color: Colors.red)),
                           ),
                         ],
-                      ),
+                      )
                     ],
                   ),
                 ),
