@@ -29,6 +29,10 @@ class ReviewsAdminProvider with ChangeNotifier {
     await _firestore.collection('reviews').doc(reviewId).update({'status': status});
   }
 
+  Future<void> updateReviewContent(String reviewId, String newComment) async {
+    await _firestore.collection('reviews').doc(reviewId).update({'comment': newComment});
+  }
+
   Future<void> deleteReview(String reviewId) async {
     await _firestore.collection('reviews').doc(reviewId).delete();
   }

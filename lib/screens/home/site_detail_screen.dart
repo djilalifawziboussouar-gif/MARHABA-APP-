@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../models/site_touristique.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/review_section.dart';
+import '../../widgets/site_chatbot.dart';
+import '../../providers/review_provider.dart';
 import '../favorites/favorites_screen.dart';
 
 class SiteDetailScreen extends StatefulWidget {
@@ -13,22 +17,19 @@ class SiteDetailScreen extends StatefulWidget {
 }
 
 class _SiteDetailScreenState extends State<SiteDetailScreen> {
-  final TextEditingController _chatController = TextEditingController();
-  final TextEditingController _commentController = TextEditingController();
   final PageController _pageController = PageController();
-  int _userRating = 0;
 
   @override
   void dispose() {
     _pageController.dispose();
-    _chatController.dispose();
-    _commentController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ChangeNotifierProvider(
+      create: (_) => ReviewProvider(),
+      child: Scaffold(
       backgroundColor: Colors.white,
       body: Column(
         children: [
@@ -225,115 +226,10 @@ class _SiteDetailScreenState extends State<SiteDetailScreen> {
                     ),
                   ),
 
-                  // Chatbot Input
-                  Container(
-                    margin: const EdgeInsets.all(20),
-                    padding: const EdgeInsets.symmetric(horizontal: 15),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(15),
-                      border: Border.all(color: Colors.grey[300]!),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.chat_bubble_outline,
-                          color: Colors.grey,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextField(
-                            controller: _chatController,
-                            decoration: const InputDecoration(
-                              hintText: "Ask about this place...",
-                              border: InputBorder.none,
-                              hintStyle: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey,
-                              ),
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          icon: const Icon(
-                            Icons.send,
-                            color: Color(0xFF006D77),
-                          ),
-                          onPressed: () {},
-                        ),
-                      ],
-                    ),
-                  ),
-
                   // Review Section
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 10,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const Text(
-                              "Leave a review: ",
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                            ...List.generate(5, (index) {
-                              return GestureDetector(
-                                onTap: () =>
-                                    setState(() => _userRating = index + 1),
-                                child: Icon(
-                                  index < _userRating
-                                      ? Icons.star
-                                      : Icons.star_border,
-                                  color: Colors.amber,
-                                  size: 20,
-                                ),
-                              );
-                            }),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        TextField(
-                          controller: _commentController,
-                          maxLines: 4,
-                          decoration: InputDecoration(
-                            hintText: "Write your comment here...",
-                            filled: true,
-                            fillColor: Colors.grey[50],
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(15),
-                              borderSide: BorderSide(color: Colors.grey[300]!),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 15),
-                        Center(
-                          child: ElevatedButton(
-                            onPressed: () {},
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF7CB342),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 40,
-                                vertical: 12,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            child: const Text(
-                              "Submit",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  ReviewSection(
+                    siteId: widget.site.id,
+                    siteName: widget.site.name,
                   ),
                   const SizedBox(height: 30),
                 ],
@@ -342,8 +238,24 @@ class _SiteDetailScreenState extends State<SiteDetailScreen> {
           ),
         ],
       ),
-    );
-  }
+      floatingActionButton: Builder(
+        builder: (ctx) => FloatingActionButton(
+          backgroundColor: const Color(0xFFC4A454),
+          elevation: 4,
+          child: const Icon(Icons.chat, color: Colors.white),
+          onPressed: () {
+            showModalBottomSheet(
+              context: ctx,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (_) => SiteChatbot(site: widget.site),
+            );
+          },
+        ),
+      ),
+    ),
+  );
+}
 
   Widget _buildDetailRow(String label, String value) {
     return Padding(

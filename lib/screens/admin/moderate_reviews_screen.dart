@@ -5,6 +5,31 @@ import '../../providers/admin/reviews_admin_provider.dart';
 class ModerateReviewsScreen extends StatelessWidget {
   const ModerateReviewsScreen({super.key});
 
+  void _showEditDialog(BuildContext context, ReviewsAdminProvider provider, String reviewId, String currentComment) {
+    final TextEditingController controller = TextEditingController(text: currentComment);
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Edit Review Comment'),
+        content: TextField(
+          controller: controller,
+          maxLines: 4,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () {
+              provider.updateReviewContent(reviewId, controller.text.trim());
+              Navigator.pop(context);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,6 +71,12 @@ class ModerateReviewsScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
+                          TextButton(
+                            onPressed: () {
+                              _showEditDialog(context, provider, review.id, review.comment);
+                            },
+                            child: const Text('Edit', style: TextStyle(color: Colors.blue)),
+                          ),
                           TextButton(
                             onPressed: () => provider.updateReviewStatus(review.id, 'approved'),
                             child: const Text('Approve', style: TextStyle(color: Colors.green)),
