@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "872185218131",
+    "project_id": "marhaba-849e0",
+    "storage_bucket": "marhaba-849e0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:872185218131:android:dcf48c575cc44416deb2a6",
+        "android_client_info": {
+          "package_name": "com.example.marhaba_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCB0ux1G1l81X36-3L2bC6YHkUL9x7Gzd8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
