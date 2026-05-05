@@ -151,6 +151,31 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<String?> sendPasswordResetEmail(String email) async {
+    _isLoading = true;
+    notifyListeners();
+    final trimmedEmail = email.trim();
+    debugPrint('[AuthProvider] Sending password reset to: $trimmedEmail');
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: trimmedEmail);
+      debugPrint('[AuthProvider] Password reset email sent successfully.');
+      return null;
+    } on FirebaseAuthException catch (e) {
+      debugPrint('[AuthProvider] FirebaseAuthException: code=${e.code} msg=${e.message}');
+      if (e.code == 'user-not-found') {
+        return 'No account found with this email address.';
+      }
+      return e.message;
+    } catch (e) {
+      debugPrint('[AuthProvider] Unexpected error: $e');
+      return e.toString();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+
   Future<void> signOut() async {
     await FirebaseAuth.instance.signOut();
     _user = null;
