@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/wilaya.dart';
+import '../../utils/responsive_utils.dart';
 import '../../widgets/app_header.dart';
 import '../favorites/favorites_screen.dart';
 import 'wilaya_screen.dart';
@@ -22,34 +23,22 @@ class RegionScreen extends StatelessWidget {
           const AppHeader(),
           // Region Selector / Title bar from image
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
-                    );
-                  },
-                ),
-                Text(
-                  regionName.toUpperCase().split('').join(' '),
-                  style: const TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF006D77),
-                    letterSpacing: 2,
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77)),
-                  onPressed: () {},
-                ),
-              ],
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+            child: ResponsiveTitleBar(
+              title: regionName.toUpperCase(),
+              leading: IconButton(
+                icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                  );
+                },
+              ),
+              trailing: IconButton(
+                icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77)),
+                onPressed: () {},
+              ),
             ),
           ),
           // Wilayas List
@@ -96,13 +85,18 @@ class RegionScreen extends StatelessWidget {
           ),
         ),
         child: Center(
-          child: Text(
-            wilaya.name.toUpperCase().split('').join(' '),
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 4,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: SafeText(
+              wilaya.name.toUpperCase(),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 3,
+              ),
             ),
           ),
         ),

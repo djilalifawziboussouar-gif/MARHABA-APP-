@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/responsive_utils.dart';
 import 'login_screen.dart';
 
 class GetStartedScreen extends StatelessWidget {
@@ -6,10 +7,14 @@ class GetStartedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Initialise responsive helpers once
+    AppResponsive.init(context);
+    final sw = AppResponsive.screenWidth;
+
     return Scaffold(
       body: Stack(
         children: [
-          // Background Image
+          // ── Background Image ─────────────────────────────
           SizedBox.expand(
             child: Image.asset(
               "assets/images/GetStarted.jpg",
@@ -17,7 +22,8 @@ class GetStartedScreen extends StatelessWidget {
               alignment: const Alignment(0, 0.4),
             ),
           ),
-          // Gradient Overlay
+
+          // ── Gradient Overlay ─────────────────────────────
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -31,10 +37,12 @@ class GetStartedScreen extends StatelessWidget {
               ),
             ),
           ),
+
+          // ── Content ──────────────────────────────────────
           SafeArea(
             child: Column(
               children: [
-                // Language Dropdown
+                // Language selector — top-right
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
@@ -59,20 +67,32 @@ class GetStartedScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+
                 const Spacer(flex: 2),
-                // "Marhaba" Text
-                const Text(
-                  "Marhaba",
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    color: Colors.white,
-                    fontSize: 80,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: -2,
+
+                // ── "Marhaba" hero title ─────────────────────
+                // Font scales down on small phones so it never clips.
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      "Marhaba",
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        color: Colors.white,
+                        // Ideal size on a standard phone; FittedBox shrinks it if needed
+                        fontSize: sw * 0.20, // ≈ 78pt on 390pt screen
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: -2,
+                      ),
+                    ),
                   ),
                 ),
+
                 const Spacer(flex: 4),
-                // Bottom White Container
+
+                // ── Bottom White Sheet ────────────────────────
                 Container(
                   width: double.infinity,
                   decoration: const BoxDecoration(
@@ -82,23 +102,27 @@ class GetStartedScreen extends StatelessWidget {
                       topRight: Radius.circular(32),
                     ),
                   ),
-                  padding: const EdgeInsets.fromLTRB(24, 48, 24, 40),
+                  padding: const EdgeInsets.fromLTRB(24, 40, 24, 36),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
+                      // Headline — scales to fit any screen width
+                      Text(
                         "Ready to Discover\nAlgeria Without Limits?",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Poppins',
-                          color: Color(0xFF006D77),
-                          fontSize: 28,
+                          color: const Color(0xFF006D77),
+                          // Clamp: comfortable on large phones, readable on small ones
+                          fontSize: AppResponsive.sp(26, min: 18, max: 30),
                           fontWeight: FontWeight.bold,
-                          height: 1.2,
+                          height: 1.25,
                         ),
                       ),
-                      const SizedBox(height: 32),
-                      // "Your Journey Starts Here" Button (Navigates to Login)
+
+                      const SizedBox(height: 28),
+
+                      // ── CTA Button ────────────────────────────
                       SizedBox(
                         width: double.infinity,
                         height: 56,
@@ -106,36 +130,23 @@ class GetStartedScreen extends StatelessWidget {
                           onPressed: () {
                             Navigator.of(context).push(
                               PageRouteBuilder(
-                                pageBuilder:
-                                    (context, animation, secondaryAnimation) =>
-                                        const LoginScreen(),
-                                transitionsBuilder:
-                                    (
-                                      context,
-                                      animation,
-                                      secondaryAnimation,
-                                      child,
-                                    ) {
-                                      const begin = Offset(1.0, 0.0);
-                                      const end = Offset.zero;
-                                      const curve = Curves.easeOut;
-
-                                      var tween = Tween(
-                                        begin: begin,
-                                        end: end,
-                                      ).chain(CurveTween(curve: curve));
-                                      var offsetAnimation = animation.drive(
-                                        tween,
-                                      );
-
-                                      return SlideTransition(
-                                        position: offsetAnimation,
-                                        child: child,
-                                      );
-                                    },
-                                transitionDuration: const Duration(
-                                  milliseconds: 300,
-                                ),
+                                pageBuilder: (context, animation,
+                                        secondaryAnimation) =>
+                                    const LoginScreen(),
+                                transitionsBuilder: (context, animation,
+                                    secondaryAnimation, child) {
+                                  const begin = Offset(1.0, 0.0);
+                                  const end = Offset.zero;
+                                  const curve = Curves.easeOut;
+                                  final tween = Tween(begin: begin, end: end)
+                                      .chain(CurveTween(curve: curve));
+                                  return SlideTransition(
+                                    position: animation.drive(tween),
+                                    child: child,
+                                  );
+                                },
+                                transitionDuration:
+                                    const Duration(milliseconds: 300),
                               ),
                             );
                           },
@@ -147,20 +158,25 @@ class GetStartedScreen extends StatelessWidget {
                             ),
                             elevation: 0,
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
-                              Text(
-                                "Your Journey Starts Here",
-                                style: TextStyle(
-                                  fontFamily: 'Poppins',
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                          // FittedBox keeps the button label + icon on one line
+                          // even on the smallest supported screen (320 pt).
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: const [
+                                Text(
+                                  "Your Journey Starts Here",
+                                  style: TextStyle(
+                                    fontFamily: 'Poppins',
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(width: 12),
-                              Icon(Icons.flight_takeoff, size: 24),
-                            ],
+                                SizedBox(width: 10),
+                                Icon(Icons.flight_takeoff, size: 22),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -175,4 +191,3 @@ class GetStartedScreen extends StatelessWidget {
     );
   }
 }
-

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/site_touristique.dart';
+import '../../utils/responsive_utils.dart';
 import '../../widgets/app_header.dart';
 import '../../widgets/review_section.dart';
 import '../../widgets/site_chatbot.dart';
@@ -36,41 +37,21 @@ class _SiteDetailScreenState extends State<SiteDetailScreen> {
             // 1. FIXED GREEN HEADER
             const AppHeader(),
 
-            // 2. FIXED SITE TITLE BAR (Favorite, Name, Notification)
+            // 2. FIXED SITE TITLE BAR
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  IconButton(
-                    icon: const Icon(
-                      Icons.favorite_border,
-                      color: Color(0xFF006D77),
-                    ),
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const FavoritesScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  Expanded(
-                    child: Text(
-                      widget.site.name,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF006D77),
-                        letterSpacing: 1.2,
-                      ),
-                    ),
-                  ),
-                  const Icon(Icons.notifications_none, color: Color(0xFF006D77)),
-                ],
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+              child: ResponsiveTitleBar(
+                title: widget.site.name,
+                leading: IconButton(
+                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                    );
+                  },
+                ),
+                trailing: const Icon(Icons.notifications_none, color: Color(0xFF006D77)),
               ),
             ),
 

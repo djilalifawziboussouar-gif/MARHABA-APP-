@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../utils/responsive_utils.dart';
 import '../../widgets/app_header.dart';
 import '../auth/login_screen.dart';
 import 'region_screen.dart';
@@ -41,34 +42,22 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           // Sub-header
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 28),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
-                    );
-                  },
-                ),
-                const Text(
-                  "Home",
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF006D77),
-                    letterSpacing: 2,
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77), size: 28),
-                  onPressed: () {},
-                ),
-              ],
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+            child: ResponsiveTitleBar(
+              title: "HOME",
+              leading: IconButton(
+                icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77), size: 26),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                  );
+                },
+              ),
+              trailing: IconButton(
+                icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77), size: 26),
+                onPressed: () {},
+              ),
             ),
           ),
           // Regions Grid

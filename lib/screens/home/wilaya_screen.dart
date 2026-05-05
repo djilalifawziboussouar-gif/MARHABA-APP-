@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/site_touristique.dart';
 import '../../providers/site_provider.dart';
+import '../../utils/responsive_utils.dart';
 import '../../widgets/app_header.dart';
 import '../../widgets/favorite_button.dart';
 import '../favorites/favorites_screen.dart';
@@ -36,34 +37,22 @@ class _WilayaScreenState extends State<WilayaScreen> {
           const AppHeader(),
           // Sub-header (Wilaya name)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const FavoritesScreen()),
-                    );
-                  },
-                ),
-                Text(
-                  widget.wilayaName.toUpperCase().split('').join(' '),
-                  style: const TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF006D77),
-                    letterSpacing: 2,
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77)),
-                  onPressed: () {},
-                ),
-              ],
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+            child: ResponsiveTitleBar(
+              title: widget.wilayaName.toUpperCase(),
+              leading: IconButton(
+                icon: const Icon(Icons.favorite_border, color: Color(0xFF006D77)),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+                  );
+                },
+              ),
+              trailing: IconButton(
+                icon: const Icon(Icons.notifications_none, color: Color(0xFF006D77)),
+                onPressed: () {},
+              ),
             ),
           ),
           // Sites List
@@ -138,14 +127,18 @@ class _WilayaScreenState extends State<WilayaScreen> {
                 ),
               ),
               child: Center(
-                child: Text(
-                  site.name.toUpperCase().split('').join(' '),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: SafeText(
+                    site.name.toUpperCase(),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.5,
+                    ),
                   ),
                 ),
               ),
@@ -163,27 +156,45 @@ class _WilayaScreenState extends State<WilayaScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.stars, color: Colors.yellow, size: 20),
-                      const SizedBox(width: 4),
-                      Text(
-                        "${site.points} points+",
-                        style: const TextStyle(color: Colors.yellow, fontWeight: FontWeight.bold),
-                      ),
-                    ],
+                  // Points — Flexible so it shrinks if needed
+                  Flexible(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.stars, color: Colors.yellow, size: 18),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: SafeText(
+                            "${site.points} pts+",
+                            style: const TextStyle(
+                              color: Colors.yellow,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                            maxLines: 1,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                  // Rating
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.star, color: Colors.yellow, size: 20),
+                      const Icon(Icons.star, color: Colors.yellow, size: 18),
                       const SizedBox(width: 4),
-                      Text(
+                      SafeText(
                         "${site.rating}",
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
+                        maxLines: 1,
                       ),
                     ],
                   ),
-                  FavoriteButton(site: site, color: Colors.white, size: 24),
+                  FavoriteButton(site: site, color: Colors.white, size: 22),
                 ],
               ),
             ),
