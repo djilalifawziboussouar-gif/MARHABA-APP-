@@ -1,21 +1,39 @@
-<<<<<<< HEAD
-# marhaba_flutter
 
-A new Flutter project.
+# MARHABA – Smart Tourism Mobile Application
 
-## Getting Started
+MARHABA is an academic graduation project designed to support tourism experiences through a mobile application.
 
-This project is a starting point for a Flutter application.
+## Project Overview
 
-A few resources to get you started if this is your first Flutter project:
+This project was developed by a team of four Computer Science students. I served as the Project Leader, coordinating the team and contributing to the application's design and development.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## My Contributions
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
-# MARHABA-APP-
->>>>>>> 73f481a0c2efe1ec469deea5577f06d167ad8cdb
+- Led and coordinated a team of four students.
+- Designed the UI/UX of the mobile application.
+- Contributed to frontend development using Flutter and Dart.
+- Assisted with backend development and Firebase integration.
+- Integrated OpenStreetMap API for map and location features.
+- Integrated an AI-powered chatbot using OpenRouter API.
+- Collaborated with team members using Git, GitHub, and branches.
+
+## Technologies Used
+
+- Flutter
+- Dart
+- Firebase
+- OpenStreetMap API
+- OpenRouter API
+- Git and GitHub
+
+## Project Type
+
+Academic Graduation Project – 2025
+
+## Team
+
+Developed collaboratively by a team of four students.
+
+---
+
+Note: This repository represents collaborative academic work.
